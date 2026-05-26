@@ -1,371 +1,330 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Welcome to HCODX</h1>
-    <p>Start editing your HTML, CSS, and JavaScript here!</p>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>WhatsApp Style Chat</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Tap2Chat</title>
 <style>
-
-body {
-  background: #111b21;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  color: #9edeef;
-  margin: 0;
-}
-
-.app {
-  width: 100%;
-  max-width: 1100px;
-  height: 90vh;
-  background: #101a24;
-  border-radius: 12px;
-  box-shadow: 0 0 1px #202c33, 0 12px 40px rgba(0,0,0,.6);
-  display: flex;
-  overflow: hidden;
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: 32%;
-  background: #111b21;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid #202c33;
-}
-
-.sidebar-header {
-  height: 60px;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #202c33;
-}
-
-.sidebar-header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #111b21;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 16px;
-}
-
-.sidebar-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: #e9edef;
-}
-
-.chat-room {
-  padding: 6px 10px;
-  border: 1px solid #25d366;
-  border-radius: 20px;
-  color: #25d366;
-  font-size: 12px;
-  cursor: pointer;
-  background: transparent;
-}
-
-.chat-search {
-  padding: 8px 12px;
-  border-bottom: 1px solid #202c33;
-}
-
-.chat-search input {
-  width: 100%;
-  padding: 8px 10px;
-  border: none;
-  outline: none;
-  background: #202c33;
-  color: #9edeef;
-  font-size: 13px;
-  border-radius: 20px;
-}
-
-.chat-list {
-  flex: 1;
-  overflow-y: auto;
-}
-
-.chat-item {
-  display: flex;
-  align-items: center;
-  padding: 10px 14px;
-  cursor: pointer;
-  border-bottom: 1px solid #202c33;
-}
-
-.chat-item:hover,
-.chat-item.active {
-  background: #202c33;
-}
-
-.chat-item-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  margin-right: 12px;
-  background: #25d366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #111b21;
-  font-weight: 600;
-}
-
-.chat-item-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-item-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: #e9edef;
-}
-
-.chat-item-time {
-  font-size: 12px;
-  color: #8696a0;
-  text-align: right;
-}
-
-.chat-item-last {
-  font-size: 13px;
-  color: #8696a0;
-  margin-top: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 180px;
-}
-
-/* CHAT AREA */
-.chat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-header {
-  height: 60px;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #202c33;
-  border-left: 1px solid #202c33;
-}
-
-.chat-header-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.chat-header-name {
-  font-size: 15px;
-  font-weight: 600;
-  color: #e9edef;
-}
-
-.chat-header-status {
-  font-size: 12px;
-  color: #8696a0;
-}
-
-.chat-body {
-  flex: 1;
-  background: url('https://i.imgur.com/0Zf7ZqV.png');
-  background-size: cover;
-  padding: 16px 32px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.message-row {
-  display: flex;
-  margin-bottom: 2px;
-}
-
-.message-row.me {
-  justify-content: flex-end;
-}
-
-.message-row.other {
-  justify-content: flex-start;
-}
-
-.message-bubble {
-  max-width: 65%;
-  padding: 6px 8px 4px;
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.3;
-  display: inline-flex;
-  flex-direction: column;
-}
-
-.message-row.me .message-bubble {
-  background: #005c4b;
-  border-bottom-right-radius: 0;
-}
-
-.message-row.other .message-bubble {
-  background: #202c33;
-  border-bottom-left-radius: 0;
-}
-
-.message-meta {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-  font-size: 10px;
-  color: #8696a0;
-}
-
-.ticks {
-  font-size: 11px;
-}
-
-.ticks.delivered {
-  color: #8696a0;
-}
-
-.ticks.seen {
-  color: #53bdeb;
-}
-
-/* INPUT */
-.chat-input {
-  height: 60px;
-  padding: 8px 16px;
-  background: #202c33;
-  border-top: 1px solid #202c33;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.chat-input textarea {
-  flex: 1;
-  resize: none;
-  border-radius: 999px;
-  border: none;
-  outline: none;
-  padding: 8px 12px;
-  background: #2a3942;
-  color: #9edeef;
-  font-size: 13px;
-  height: 40px;
-}
-
-.send-btn {
-  width: 48px;
-  height: 40px;
-  background: #25d366;
-  color: #111b21;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  border-radius: 10px;
-}
-
+*{box-sizing:border-box;margin:0;font-family:sans-serif}
+body{height:100vh;background:#075e54;display:flex;justify-content:center;align-items:center}
+.card{background:#fff;color:#000;padding:20px;border-radius:14px;width:300px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.card input{padding:10px;border:1px solid #ccc;border-radius:8px}
+.card button{padding:10px;border:none;background:#075e54;color:#fff;border-radius:8px;cursor:pointer}
+.hidden{display:none}
+.app{display:none;height:95vh;width:95vw;max-width:1100px;background:#111;color:#000;overflow:hidden;position:relative;border-radius:18px;box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.profileIcon{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#fff;color:#075e54;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #075e54;z-index:5}
+.profilePanel{position:absolute;top:0;right:-300px;width:300px;height:100%;background:#f7f7f7;color:#000;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.3s;border-left:3px solid #075e54;box-shadow:-5px 0 15px rgba(0,0,0,.25);z-index:4}
+.sidebar{width:260px;background:#fff;border-right:1px solid #ddd;height:100%;float:left;display:flex;flex-direction:column}
+.sidebar-header{padding:16px;background:#075e54;color:#fff;font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.plus{background:#fff;color:#075e54;font-weight:900;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.chat-item{padding:14px;display:flex;gap:12px;border-bottom:1px solid #eee;cursor:pointer;transition:.15s}
+.chat-item:hover{background:#f3f3f3}
+.avatar{width:40px;height:40px;border-radius:50%;background:#0b806f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.main{margin-left:260px;height:100%;display:flex;flex-direction:column}
+.app.chat-open .sidebar{display:none}
+.app.chat-open .main{margin-left:0;width:100%}
+.header{background:#075e54;color:#fff;padding:10px 12px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+#backBtn{font-size:20px;cursor:pointer;display:none}
+.chatHead{display:flex;align-items:center;gap:8px}
+.chatHead .avatar{width:32px;height:32px;font-size:16px}
+.body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#e5ddd5}
+.msg{max-width:85%;padding:8px 10px;border-radius:12px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.recv{align-self:flex-start;background:#fff;border-bottom-left-radius:0}
+.sent{align-self:flex-end;background:#dcf8c6;border-bottom-right-radius:0}
+.time{font-size:10px;opacity:.6;margin-top:3px;text-align:right}
+.input{display:flex;padding:10px;background:#f0f0f0;gap:10px;border-top:1px solid #ddd}
+.input input{flex:1;padding:10px 14px;border-radius:20px;border:1px solid #ccc}
+.input button{padding:10px 20px;border:none;border-radius:20px;background:#128c7e;color:#fff;cursor:pointer}
+.popup{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#000;padding:20px;border-radius:12px;width:260px;display:none;flex-direction:column;gap:10px;border:2px solid #075e54;box-shadow:0 10px 25px rgba(0,0,0,.35);z-index:6}
+.popup input{padding:10px;border:1px solid:#ccc;border-radius:8px}
+.popup button{padding:10px;border:none;background:#075e54;color:#fff;border-radius:8px;cursor:pointer}
 </style>
-</head>
-
-<body>
-<div class="app">
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-header-left">
-        <div class="avatar">T</div>
-        <div class="sidebar-title">Chats</div>
-      </div>
-      <button class="chat-room">Chat Room</button>
-    </div>
-
-    <div class="chat-search">
-      <input type="text" placeholder="Search or start a new chat">
-    </div>
-
-    <div class="chat-list">
-      <div class="chat-item active">
-        <div class="chat-item-avatar">F</div>
-        <div class="chat-item-main">
-          <div class="chat-item-name">Family Group</div>
-          <div class="chat-item-last">Dinner at 7?</div>
-        </div>
-        <div class="chat-item-time">10:18</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="chat">
-    <div class="chat-header">
-      <div class="chat-item-avatar">F</div>
-      <div class="chat-header-info">
-        <div class="chat-header-name">Family Group</div>
-        <div class="chat-header-status">Online</div>
-      </div>
-    </div>
-
-    <div class="chat-body">
-      <div class="message-row other">
-        <div class="message-bubble">
-          Mom: Dinner at 7?
-          <div class="message-meta">
-            <span>10:18</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="message-row me">
-        <div class="message-bubble">
-          Yep, I’ll be there!
-          <div class="message-meta">
-            <span>10:19</span>
-            <span class="ticks seen">✓✓</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="chat-input">
-      <textarea placeholder="Type a message"></textarea>
-      <button class="send-btn">➤</button>
-    </div>
-  </div>
+</head><body>
+<div id="loginCard" class="card">
+<h2>Login</h2>
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="showCreate()">Create Account</button>
+<p id="loginError" style="color:red;font-size:12px"></p>
 </div>
-</body>
-</html>
+<div id="createCard" class="card hidden">
+<h2>Create Account</h2>
+<input id="newUser" placeholder="Username">
+<input id="newPass" type="password" placeholder="Password">
+<button onclick="createAccount()">Create</button>
+<button onclick="showLogin()">Back</button>
+<p id="createError" style="color:red;font-size:12px"></p>
+</div>
+<div id="app" class="app">
+<div id="profileIcon" class="profileIcon" onclick="openProfile()"></div>
+<div id="profilePanel" class="profilePanel">
+<h2>Profile</h2>
+<p><b>Username:</b> <span id="pUser"></span></p>
+<p><b>User ID:</b> <span id="pID"></span></p>
+<p><b>Warnings left:</b> <span id="pWarn"></span></p>
+<p id="pBanInfo" style="font-size:12px;color:#c00"></p>
+<h3>Reset Username</h3>
+<input id="newU" placeholder="New username">
+<button onclick="resetUsername()">Save</button>
+<h3>Reset Password</h3>
+<input id="newP" type="password" placeholder="New password">
+<button onclick="resetPassword()">Save</button>
+<button onclick="logout()" style="margin-top:20px;background:#c00;color:#fff;border:none;border-radius:8px;padding:10px;cursor:pointer">Logout</button>
+</div>
+<div class="sidebar">
+<div class="sidebar-header">Chats <div class="plus" onclick="openPopup()">+</div></div>
+<div id="chatList"></div>
+</div>
+<div class="main">
+<div class="header">
+<span id="backBtn" onclick="backToList()">←</span>
+<div class="chatHead">
+<div class="avatar" id="chatAvatar">T</div>
+<div id="title">Select a chat</div>
+</div>
+</div>
+<div class="body" id="body"></div>
+<div class="input" id="chatInput" style="display:none">
+<input id="msgBox" placeholder="Type a message" onkeydown="if(event.key==='Enter')sendMsg()">
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+<div id="popup" class="popup">
+<h3>Create Chat</h3>
+<input id="searchID" placeholder="Enter user ID">
+<button onclick="createChat()">Create</button>
+<button onclick="closePopup()">Cancel</button>
+<p id="popupError" style="color:red;font-size:12px"></p>
+</div>
+</div>
+<script>
+if(!localStorage.getItem("t2c_init")){localStorage.clear();localStorage.setItem("t2c_init","1")}
+let currentUser=null,currentUserID=null,currentChat=null,chats={},badWords=["badword"]; // add real words
+
+function showCreate(){loginCard.classList.add("hidden");createCard.classList.remove("hidden")}
+function showLogin(){createCard.classList.add("hidden");loginCard.classList.remove("hidden")}
+function logout(){location.reload()}
+function formatID(n){return`(${n.slice(0,3)}) ${n.slice(3,6)}-${n.slice(6)}`}
+function normalizeID(input){
+ let d=input.replace(/\D/g,"");
+ if(d.length!==10)return null;
+ return formatID(d);
+}
+function generateID(){return formatID((Math.floor(1e9+Math.random()*9e9)).toString())}
+
+function createAccount(){
+ let u=newUser.value.trim(),p=newPass.value.trim();
+ if(!u||!p){createError.textContent="Fill everything";return}
+ if(localStorage.getItem("user_"+u)){createError.textContent="User exists";return}
+ let id=generateID();
+ localStorage.setItem("user_"+u,p);
+ localStorage.setItem("id_"+u,id);
+ localStorage.setItem("warn_"+u,"0");
+ localStorage.setItem("ban_"+u,"0");
+ localStorage.setItem("banlvl_"+u,"0");
+ showLogin();
+}
+
+function login(){
+ let u=loginUser.value.trim(),p=loginPass.value.trim();
+ let saved=localStorage.getItem("user_"+u);
+ if(saved&&saved===p){
+  currentUser=u;
+  currentUserID=localStorage.getItem("id_"+u);
+  loginCard.style.display="none";createCard.style.display="none";app.style.display="block";
+  profileIcon.textContent=u[0].toUpperCase();
+  updateProfileInfo();
+  loadChats();
+ }else loginError.textContent="Invalid login";
+}
+
+function updateProfileInfo(){
+ pUser.textContent=currentUser;
+ pID.textContent=currentUserID;
+ let w=parseInt(localStorage.getItem("warn_"+currentUser)||"0");
+ let left=3-w;if(left<0)left=0;
+ pWarn.textContent=left;
+ let until=parseInt(localStorage.getItem("ban_"+currentUser)||"0");
+ if(Date.now()<until){
+  let t=new Date(until);
+  pBanInfo.textContent="Banned until "+t.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ }else pBanInfo.textContent="";
+}
+
+function openProfile(){profilePanel.style.right="0"}
+function closeProfile(){profilePanel.style.right="-300px"}
+document.body.addEventListener("click",e=>{if(!profilePanel.contains(e.target)&&e.target!==profileIcon)closeProfile()})
+
+function resetUsername(){
+ let nu=newU.value.trim();if(!nu)return;
+ if(localStorage.getItem("user_"+nu)){alert("Username exists");return}
+ let pw=localStorage.getItem("user_"+currentUser);
+ let id=localStorage.getItem("id_"+currentUser);
+ let w=localStorage.getItem("warn_"+currentUser);
+ let b=localStorage.getItem("ban_"+currentUser);
+ let bl=localStorage.getItem("banlvl_"+currentUser);
+ localStorage.removeItem("user_"+currentUser);
+ localStorage.removeItem("id_"+currentUser);
+ localStorage.removeItem("warn_"+currentUser);
+ localStorage.removeItem("ban_"+currentUser);
+ localStorage.removeItem("banlvl_"+currentUser);
+ localStorage.setItem("user_"+nu,pw);
+ localStorage.setItem("id_"+nu,id);
+ localStorage.setItem("warn_"+nu,w);
+ localStorage.setItem("ban_"+nu,b);
+ localStorage.setItem("banlvl_"+nu,bl);
+ currentUser=nu;
+ profileIcon.textContent=nu[0].toUpperCase();
+ updateProfileInfo();
+ alert("Username updated");
+}
+
+function resetPassword(){
+ let np=newP.value.trim();if(!np)return;
+ localStorage.setItem("user_"+currentUser,np);
+ alert("Password updated");
+}
+
+function getUserByID(id){
+ for(let i=0;i<localStorage.length;i++){
+  let k=localStorage.key(i);
+  if(k.startsWith("id_")&&localStorage.getItem(k)===id)return k.slice(3);
+ }
+ return null;
+}
+
+function loadChats(){
+ chatList.innerHTML="";
+ addChat("Tap2Chat Agent","agent");
+ for(let i=0;i<localStorage.length;i++){
+  let k=localStorage.key(i);
+  if(k.startsWith("chat_")){
+   let parts=k.split("_"),a=parts[1],b=parts[2];
+   if(a===currentUserID){
+    let otherUser=getUserByID(b);
+    if(otherUser)addChat(otherUser,b);
+   }
+  }
+ }
+}
+
+function addChat(name,id){
+ if(document.querySelector(`[data-chat='${id}']`))return;
+ let d=document.createElement("div");
+ d.className="chat-item";d.setAttribute("data-chat",id);
+ d.onclick=()=>openChat(id);
+ d.innerHTML=`<div class="avatar">${name[0].toUpperCase()}</div><div><div style="font-weight:600">${name}</div></div>`;
+ chatList.appendChild(d);
+}
+
+function backToList(){
+ currentChat=null;
+ app.classList.remove("chat-open");
+ backBtn.style.display="none";
+ title.textContent="Select a chat";
+ chatAvatar.textContent="T";
+ body.innerHTML="";
+ chatInput.style.display="none";
+}
+
+function openChat(id){
+ currentChat=id;body.innerHTML="";
+ app.classList.add("chat-open");
+ backBtn.style.display="inline";
+ if(id==="agent"){
+  title.textContent="Tap2Chat Agent";
+  chatAvatar.textContent="A";
+  chatInput.style.display="none";
+  addMsg("Tap2Chat Agent activated.","recv");
+  addMsg("This feed will show new features you add.","recv");
+  return;
+ }
+ let otherUser=getUserByID(id);
+ title.textContent=otherUser||"Chat";
+ chatAvatar.textContent=(otherUser||"C")[0].toUpperCase();
+ chatInput.style.display="flex";
+ let key="chat_"+currentUserID+"_"+id;
+ let arr=JSON.parse(localStorage.getItem(key)||"[]");
+ chats[id]=arr;arr.forEach(renderMsg);
+}
+
+function addMsg(text,type,timeStr){
+ let d=document.createElement("div");
+ d.className="msg "+type;
+ let t=timeStr||new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ d.innerHTML=`${text}<div class="time">${t}</div>`;
+ body.appendChild(d);body.scrollTop=body.scrollHeight;
+}
+
+function renderMsg(m){
+ let type=m.from===currentUser?"sent":"recv";
+ addMsg(m.text,type,m.time);
+}
+
+function saveChat(id){
+ let key1="chat_"+currentUserID+"_"+id;
+ let key2="chat_"+id+"_"+currentUserID;
+ let arr=chats[id]||[];
+ localStorage.setItem(key1,JSON.stringify(arr));
+ localStorage.setItem(key2,JSON.stringify(arr));
+}
+
+function isBanned(){
+ let until=parseInt(localStorage.getItem("ban_"+currentUser)||"0");
+ if(Date.now()<until){alert("Account banned. Try again later.");updateProfileInfo();return true}
+ return false;
+}
+
+function checkBadWords(text){
+ let low=text.toLowerCase(),hit=false;
+ for(let w of badWords){if(w&&low.includes(w)){hit=true;break}}
+ if(!hit)return;
+ let cur=parseInt(localStorage.getItem("warn_"+currentUser)||"0")+1;
+ localStorage.setItem("warn_"+currentUser,cur.toString());
+ if(cur>=3){
+  let lvl=parseInt(localStorage.getItem("banlvl_"+currentUser)||"0")+1;
+  localStorage.setItem("banlvl_"+currentUser,lvl.toString());
+  let mins=2*lvl,until=Date.now()+mins*60*1000;
+  localStorage.setItem("ban_"+currentUser,until.toString());
+  localStorage.setItem("warn_"+currentUser,"0");
+  alert("You are banned for "+mins+" minutes.");
+ }else alert("Warning "+cur+"/3 for bad language.");
+ updateProfileInfo();
+}
+
+function sendMsg(){
+ if(!currentChat||currentChat==="agent")return;
+ if(isBanned())return;
+ let t=msgBox.value.trim();if(!t)return;
+ msgBox.value="";checkBadWords(t);
+ let timeStr=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ let msg={from:currentUser,text:t,time:timeStr};
+ if(!chats[currentChat])chats[currentChat]=[];
+ chats[currentChat].push(msg);
+ renderMsg(msg);saveChat(currentChat);
+}
+
+function openPopup(){popup.style.display="flex";popupError.textContent="";searchID.value=""}
+function closePopup(){popup.style.display="none"}
+
+function createChat(){
+ let raw=searchID.value.trim();
+ let id=normalizeID(raw);
+ if(!id){popupError.textContent="Invalid ID";return}
+ let otherUser=getUserByID(id);
+ if(!otherUser){popupError.textContent="User not found";return}
+ if(id===currentUserID){popupError.textContent="Can't chat with yourself";return}
+ addChat(otherUser,id);
+ if(!chats[id])chats[id]=[];
+ saveChat(id);closePopup();
+}
+
+window.addEventListener("storage",e=>{
+ if(!currentChat||currentChat==="agent")return;
+ if(e.key&&e.key.startsWith("chat_")){
+  let parts=e.key.split("_"),a=parts[1],b=parts[2];
+  if((a===currentUserID&&b===currentChat)||(b===currentUserID&&a===currentChat)){
+   let key="chat_"+currentUserID+"_"+currentChat;
+   let arr=JSON.parse(localStorage.getItem(key)||"[]");
+   chats[currentChat]=arr;body.innerHTML="";arr.forEach(renderMsg);
+  }
+ }
+});
+</script>
+</body></html>
